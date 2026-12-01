@@ -11,13 +11,26 @@ config_version=5
 [application]
 
 config/name="Modern Platformer"
+run/main_scene="uid://bvffxpp5fpn1"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://8eur72kls4h7"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[file_customization]
+
+folder_colors={
+"res://Art/": "red",
+"res://Components/": "yellow",
+"res://Scenes/": "purple",
+"res://Scripts/": "green"
+}
 
 [physics]
 

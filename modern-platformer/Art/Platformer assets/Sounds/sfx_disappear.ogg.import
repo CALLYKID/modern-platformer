@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dj4h0nqku64rg"
+path="res://.godot/imported/sfx_disappear.ogg-2e9a561d86d5acef79479f779669572f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Art/Platformer assets/Sounds/sfx_disappear.ogg"
+dest_files=["res://.godot/imported/sfx_disappear.ogg-2e9a561d86d5acef79479f779669572f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

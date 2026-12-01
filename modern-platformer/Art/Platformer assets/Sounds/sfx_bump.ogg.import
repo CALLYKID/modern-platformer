@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dkllj4a2pgaqs"
+path="res://.godot/imported/sfx_bump.ogg-ec5078d80bd858011a7fcb861e1a8d30.oggvorbisstr"
+
+[deps]
+
+source_file="res://Art/Platformer assets/Sounds/sfx_bump.ogg"
+dest_files=["res://.godot/imported/sfx_bump.ogg-ec5078d80bd858011a7fcb861e1a8d30.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
