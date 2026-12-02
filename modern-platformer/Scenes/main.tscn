@@ -1,9 +1,10 @@
-[gd_scene format=3 uid="uid://bvffxpp5fpn1"]
+[gd_scene format=4 uid="uid://bvffxpp5fpn1"]
 
 [ext_resource type="Texture2D" uid="uid://45s70hwes1ii" path="res://Art/Platformer assets/Sprites/Backgrounds/Default/background_clouds.png" id="1_8gbba"]
 [ext_resource type="Texture2D" uid="uid://bwpbkf74a8tbf" path="res://Art/Platformer assets/Sprites/Backgrounds/Default/background_solid_sky.png" id="2_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://d2blgne7uux6d" path="res://Art/Platformer assets/Sprites/Backgrounds/Default/background_fade_hills.png" id="3_kry3j"]
 [ext_resource type="Texture2D" uid="uid://cwpcxv76c44ps" path="res://Art/Platformer assets/Spritesheets/spritesheet-tiles-default.png" id="4_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://ddl3o2du3plhh" path="res://Art/kenney_ui-pack/PNG/Blue/Default/button_rectangle_border.png" id="5_kry3j"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kry3j"]
 texture = ExtResource("4_jjvhh")
@@ -335,7 +336,22 @@ texture_region_size = Vector2i(64, 64)
 17:17/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_jmpqu"]
+tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_kry3j")
+
+[sub_resource type="LabelSettings" id="LabelSettings_jmpqu"]
+font_size = 90
+font_color = Color(1.0659664, 0.4326167, 0.5242857, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_aqf4a"]
+font_size = 45
+font_color = Color(1, 0.5294118, 0, 1)
+shadow_color = Color(0, 0, 0, 0.91764706)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6bp64"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="main" type="Node2D" unique_id=2087145078]
 
@@ -386,7 +402,141 @@ texture = ExtResource("3_kry3j")
 [node name="Ground" type="Node2D" parent="UI/Menu" unique_id=725744285]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="UI/Menu/Ground" unique_id=1067254741]
+tile_map_data = PackedByteArray("AAAAAAgAAAALAAkAAAAAAAkAAAAIAAkAAAAAAAoAAAAIAAkAAAABAAgAAAALAAkAAAABAAkAAAAIAAkAAAABAAoAAAAIAAkAAAACAAgAAAALAAkAAAACAAkAAAAIAAkAAAACAAoAAAAIAAkAAAADAAgAAAALAAkAAAADAAkAAAAIAAkAAAADAAoAAAAIAAkAAAAEAAgAAAALAAkAAAAEAAkAAAAIAAkAAAAEAAoAAAAIAAkAAAAFAAgAAAALAAkAAAAFAAkAAAAIAAkAAAAFAAoAAAAIAAkAAAAGAAgAAAALAAkAAAAGAAkAAAAIAAkAAAAGAAoAAAAIAAkAAAAHAAgAAAALAAkAAAAHAAkAAAAIAAkAAAAHAAoAAAAIAAkAAAAIAAgAAAALAAkAAAAIAAkAAAAIAAkAAAAIAAoAAAAIAAkAAAAJAAgAAAALAAkAAAAJAAkAAAAIAAkAAAAJAAoAAAAIAAkAAAAKAAgAAAALAAkAAAAKAAkAAAAIAAkAAAAKAAoAAAAIAAkAAAALAAgAAAALAAkAAAALAAkAAAAIAAkAAAALAAoAAAAIAAkAAAAMAAgAAAALAAkAAAAMAAkAAAAIAAkAAAAMAAoAAAAIAAkAAAANAAgAAAALAAkAAAANAAkAAAAIAAkAAAANAAoAAAAIAAkAAAAOAAgAAAALAAkAAAAOAAkAAAAIAAkAAAAOAAoAAAAIAAkAAAAPAAgAAAALAAkAAAAPAAkAAAAIAAkAAAAPAAoAAAAIAAkAAAAQAAgAAAALAAkAAAAQAAkAAAAIAAkAAAAQAAoAAAAIAAkAAAARAAgAAAALAAkAAAARAAkAAAAIAAkAAAARAAoAAAAIAAkAAAASAAgAAAALAAkAAAASAAkAAAAIAAkAAAASAAoAAAAIAAkAAAATAAgAAAALAAkAAAATAAkAAAAIAAkAAAATAAoAAAAIAAkAAAAUAAgAAAALAAkAAAAUAAkAAAAIAAkAAAAUAAoAAAAIAAkAAAAVAAgAAAALAAkAAAAVAAkAAAAIAAkAAAAVAAoAAAAIAAkAAAAWAAgAAAALAAkAAAAWAAkAAAAIAAkAAAAWAAoAAAAIAAkAAAAXAAgAAAALAAkAAAAXAAkAAAAIAAkAAAAXAAoAAAAIAAkAAAAYAAgAAAALAAkAAAAYAAkAAAAIAAkAAAAYAAoAAAAIAAkAAAAZAAgAAAALAAkAAAAZAAkAAAAIAAkAAAAZAAoAAAAIAAkAAAD7/wgAAAALAAkAAAD7/wkAAAAIAAkAAAD7/woAAAAIAAkAAAD8/wgAAAALAAkAAAD8/wkAAAAIAAkAAAD8/woAAAAIAAkAAAD9/wgAAAALAAkAAAD9/wkAAAAIAAkAAAD9/woAAAAIAAkAAAD+/wgAAAALAAkAAAD+/wkAAAAIAAkAAAD+/woAAAAIAAkAAAD//wgAAAALAAkAAAD//wkAAAAIAAkAAAD//woAAAAIAAkAAAA=")
 tile_set = SubResource("TileSet_jmpqu")
+
+[node name="Label" type="Label" parent="UI/Menu" unique_id=1832716484]
+offset_right = 1145.0
+offset_bottom = 318.0
+text = "MODERN PLATFORMER"
+label_settings = SubResource("LabelSettings_jmpqu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MuteButton" type="Node2D" parent="UI/Menu/Label" unique_id=1173643044]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/Menu/Label/MuteButton" unique_id=1550174122]
+offset_right = 86.0
+offset_bottom = 81.0
+texture = ExtResource("5_kry3j")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="UI/Menu/Label/MuteButton" unique_id=851852615]
+offset_left = 18.0
+offset_top = 4.0
+offset_right = 68.0
+offset_bottom = 78.0
+text = "M"
+label_settings = SubResource("LabelSettings_aqf4a")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonMute" type="Button" parent="UI/Menu/Label/MuteButton" unique_id=649548928]
+offset_right = 84.0
+offset_bottom = 80.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_6bp64")
+
+[node name="LevelOne" type="Node2D" parent="UI/Menu/Label" unique_id=1875143700]
+position = Vector2(-51, 5)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/Menu/Label/LevelOne" unique_id=1214459453]
+offset_left = 69.0
+offset_top = 327.0
+offset_right = 352.0
+offset_bottom = 408.0
+texture = ExtResource("5_kry3j")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="UI/Menu/Label/LevelOne" unique_id=651477462]
+offset_left = 80.0
+offset_top = 327.0
+offset_right = 337.0
+offset_bottom = 401.0
+text = "Level One"
+label_settings = SubResource("LabelSettings_aqf4a")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonLevelOne" type="Button" parent="UI/Menu/Label/LevelOne" unique_id=1847155517]
+offset_left = 73.0
+offset_top = 333.0
+offset_right = 347.0
+offset_bottom = 402.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_6bp64")
+
+[node name="LevelTwo" type="Node2D" parent="UI/Menu/Label" unique_id=1874357442]
+position = Vector2(365, 5)
+metadata/_edit_group_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/Menu/Label/LevelTwo" unique_id=1171128460]
+offset_left = 69.0
+offset_top = 327.0
+offset_right = 352.0
+offset_bottom = 408.0
+texture = ExtResource("5_kry3j")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="UI/Menu/Label/LevelTwo" unique_id=653026026]
+offset_left = 80.0
+offset_top = 327.0
+offset_right = 337.0
+offset_bottom = 401.0
+text = "Level Two"
+label_settings = SubResource("LabelSettings_aqf4a")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonLevelTwo" type="Button" parent="UI/Menu/Label/LevelTwo" unique_id=1454274512]
+offset_left = 72.0
+offset_top = 333.0
+offset_right = 344.0
+offset_bottom = 405.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_6bp64")
+
+[node name="LevelThree" type="Node2D" parent="UI/Menu/Label" unique_id=630259836]
+position = Vector2(781, 5)
+metadata/_edit_group_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/Menu/Label/LevelThree" unique_id=2069721673]
+offset_left = 69.0
+offset_top = 327.0
+offset_right = 352.0
+offset_bottom = 408.0
+texture = ExtResource("5_kry3j")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="UI/Menu/Label/LevelThree" unique_id=706744027]
+offset_left = 80.0
+offset_top = 327.0
+offset_right = 337.0
+offset_bottom = 401.0
+text = "Level Three"
+label_settings = SubResource("LabelSettings_aqf4a")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonLevelThree" type="Button" parent="UI/Menu/Label/LevelThree" unique_id=711035974]
+offset_left = 77.0
+offset_top = 333.0
+offset_right = 344.0
+offset_bottom = 405.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_6bp64")
 
 [node name="InGame" type="CanvasLayer" parent="UI" unique_id=725676621]
 
