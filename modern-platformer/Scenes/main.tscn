@@ -1,10 +1,14 @@
 [gd_scene format=4 uid="uid://bvffxpp5fpn1"]
 
 [ext_resource type="Texture2D" uid="uid://45s70hwes1ii" path="res://Art/Platformer assets/Sprites/Backgrounds/Default/background_clouds.png" id="1_8gbba"]
+[ext_resource type="Script" uid="uid://c8yadh2rwh1hb" path="res://Scripts/ui.gd" id="1_ynf5e"]
 [ext_resource type="Texture2D" uid="uid://bwpbkf74a8tbf" path="res://Art/Platformer assets/Sprites/Backgrounds/Default/background_solid_sky.png" id="2_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://d2blgne7uux6d" path="res://Art/Platformer assets/Sprites/Backgrounds/Default/background_fade_hills.png" id="3_kry3j"]
 [ext_resource type="Texture2D" uid="uid://cwpcxv76c44ps" path="res://Art/Platformer assets/Spritesheets/spritesheet-tiles-default.png" id="4_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://ddl3o2du3plhh" path="res://Art/kenney_ui-pack/PNG/Blue/Default/button_rectangle_border.png" id="5_kry3j"]
+[ext_resource type="Texture2D" uid="uid://dqf5kpt5v4wmt" path="res://Art/Platformer assets/Sprites/Tiles/Double/heart.png" id="6_344ge"]
+[ext_resource type="Texture2D" uid="uid://ly0ofinejvrg" path="res://Art/Platformer assets/Sprites/Tiles/Default/gem_yellow.png" id="7_ynf5e"]
+[ext_resource type="Texture2D" uid="uid://ded4btwu1e2r7" path="res://Art/Platformer assets/Sprites/Tiles/Default/coin_gold.png" id="8_hptm8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kry3j"]
 texture = ExtResource("4_jjvhh")
@@ -353,9 +357,37 @@ shadow_color = Color(0, 0, 0, 0.91764706)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6bp64"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="LabelSettings" id="LabelSettings_hptm8"]
+font_size = 50
+font_color = Color(0.9395707, 0.25278953, 0, 1)
+shadow_color = Color(0, 0, 0, 0.91764706)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lekp7"]
+font_size = 60
+font_color = Color(1.3197551, 0.82153577, 0.25128478, 1)
+outline_size = 15
+outline_color = Color(0.017020682, 0.017020678, 0.017020678, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6wwi1"]
+font_size = 100
+font_color = Color(0.5027757, 0.1331071, 0.23456305, 1)
+outline_size = 10
+outline_color = Color(0.8020835, 0.30135363, 0.32161447, 0.81960785)
+shadow_size = 20
+shadow_color = Color(1.098, 0.599, 0, 0.78)
+
+[sub_resource type="LabelSettings" id="LabelSettings_344ge"]
+font_size = 40
+font_color = Color(0.3662107, 0.16530558, 0.020534143, 1)
+outline_size = 2
+outline_color = Color(0.4326, 0.22182338, 1.7863236e-07, 1)
+shadow_size = 5
+shadow_color = Color(1.098, 0.599, 0, 0.78)
+
 [node name="main" type="Node2D" unique_id=2087145078]
 
 [node name="UI" type="Node2D" parent="." unique_id=1564851221]
+script = ExtResource("1_ynf5e")
 
 [node name="Menu" type="CanvasLayer" parent="UI" unique_id=529808707]
 
@@ -539,7 +571,196 @@ theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_6bp64")
 
 [node name="InGame" type="CanvasLayer" parent="UI" unique_id=725676621]
+visible = false
+
+[node name="QuitButton" type="Node2D" parent="UI/InGame" unique_id=430142968]
+position = Vector2(1050, 11)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/InGame/QuitButton" unique_id=1434494880]
+offset_right = 86.0
+offset_bottom = 81.0
+texture = ExtResource("5_kry3j")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="UI/InGame/QuitButton" unique_id=1992768947]
+offset_left = 18.0
+offset_top = -8.0
+offset_right = 68.0
+offset_bottom = 88.0
+text = "X"
+label_settings = SubResource("LabelSettings_hptm8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonMenu" type="Button" parent="UI/InGame/QuitButton" unique_id=466553418]
+offset_right = 84.0
+offset_bottom = 80.0
+theme_type_variation = &"FlatButton"
+theme_override_colors/font_color = Color(0.43109658, 0.41116711, 0.035958387, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_6bp64")
+
+[node name="Hearts" type="Node2D" parent="UI/InGame" unique_id=1698474049]
+
+[node name="NormalHearts" type="Node2D" parent="UI/InGame/Hearts" unique_id=1349044448]
+
+[node name="H1" type="Sprite2D" parent="UI/InGame/Hearts/NormalHearts" unique_id=523681704]
+position = Vector2(70, 62)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_344ge")
+
+[node name="H2" type="Sprite2D" parent="UI/InGame/Hearts/NormalHearts" unique_id=271926509]
+position = Vector2(201.00002, 62.000004)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_344ge")
+
+[node name="H3" type="Sprite2D" parent="UI/InGame/Hearts/NormalHearts" unique_id=1654052664]
+position = Vector2(341, 62)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_344ge")
+
+[node name="PowerHearts" type="Node2D" parent="UI/InGame/Hearts" unique_id=719784628]
+visible = false
+
+[node name="H1" type="Sprite2D" parent="UI/InGame/Hearts/PowerHearts" unique_id=1390169236]
+position = Vector2(70, 62)
+scale = Vector2(2, 2)
+texture = ExtResource("7_ynf5e")
+
+[node name="H2" type="Sprite2D" parent="UI/InGame/Hearts/PowerHearts" unique_id=46316318]
+position = Vector2(241, 62)
+scale = Vector2(2, 2)
+texture = ExtResource("7_ynf5e")
+
+[node name="H3" type="Sprite2D" parent="UI/InGame/Hearts/PowerHearts" unique_id=1315832993]
+position = Vector2(399, 62)
+scale = Vector2(2, 2)
+texture = ExtResource("7_ynf5e")
+
+[node name="TextCounter" type="Node2D" parent="UI/InGame" unique_id=438355070]
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/InGame/TextCounter" unique_id=765607203]
+position = Vector2(988, 57)
+scale = Vector2(2, 2)
+texture = ExtResource("8_hptm8")
+
+[node name="Label" type="Label" parent="UI/InGame/TextCounter" unique_id=710668118]
+offset_left = 752.0
+offset_top = 4.0
+offset_right = 940.0
+offset_bottom = 101.0
+text = "0"
+label_settings = SubResource("LabelSettings_lekp7")
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="GameOver" type="CanvasLayer" parent="UI" unique_id=664271644]
+visible = false
+
+[node name="Label" type="Label" parent="UI/GameOver" unique_id=867356676]
+offset_left = 68.0
+offset_top = 95.0
+offset_right = 1093.0
+offset_bottom = 372.0
+text = "Game Over
+"
+label_settings = SubResource("LabelSettings_6wwi1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="Node2D" parent="UI/GameOver" unique_id=1137682402]
+position = Vector2(368, 148)
+metadata/_edit_group_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/GameOver/MenuButton" unique_id=690854293]
+offset_left = 69.0
+offset_top = 327.0
+offset_right = 352.0
+offset_bottom = 408.0
+texture = ExtResource("5_kry3j")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="UI/GameOver/MenuButton" unique_id=428223075]
+offset_left = 80.0
+offset_top = 327.0
+offset_right = 337.0
+offset_bottom = 401.0
+text = "Menu"
+label_settings = SubResource("LabelSettings_aqf4a")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonMenu" type="Button" parent="UI/GameOver/MenuButton" unique_id=1018093163]
+offset_left = 73.0
+offset_top = 333.0
+offset_right = 347.0
+offset_bottom = 402.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_6bp64")
 
 [node name="GameWin" type="CanvasLayer" parent="UI" unique_id=137118053]
+visible = false
+
+[node name="Label" type="Label" parent="UI/GameWin" unique_id=63688669]
+offset_left = 68.0
+offset_top = -17.0
+offset_right = 1093.0
+offset_bottom = 260.0
+text = "YOU WIN!🏆"
+label_settings = SubResource("LabelSettings_6wwi1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelCoins" type="Label" parent="UI/GameWin" unique_id=644218417]
+offset_left = 24.0
+offset_top = 86.0
+offset_right = 1049.0
+offset_bottom = 363.0
+text = "Coins: 0"
+label_settings = SubResource("LabelSettings_344ge")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="Node2D" parent="UI/GameWin" unique_id=484042210]
+position = Vector2(344, 148)
+metadata/_edit_group_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/GameWin/MenuButton" unique_id=1629620035]
+offset_left = 69.0
+offset_top = 327.0
+offset_right = 352.0
+offset_bottom = 408.0
+texture = ExtResource("5_kry3j")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="UI/GameWin/MenuButton" unique_id=665332990]
+offset_left = 80.0
+offset_top = 327.0
+offset_right = 337.0
+offset_bottom = 401.0
+text = "Menu"
+label_settings = SubResource("LabelSettings_aqf4a")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonMenu" type="Button" parent="UI/GameWin/MenuButton" unique_id=394643684]
+offset_left = 73.0
+offset_top = 333.0
+offset_right = 347.0
+offset_bottom = 402.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_6bp64")
+
+[connection signal="pressed" from="UI/Menu/Label/MuteButton/ButtonMute" to="UI" method="_on_button_mute_pressed"]
+[connection signal="pressed" from="UI/Menu/Label/LevelOne/ButtonLevelOne" to="UI" method="_on_button_level_one_pressed"]
+[connection signal="pressed" from="UI/Menu/Label/LevelTwo/ButtonLevelTwo" to="UI" method="_on_button_level_two_pressed"]
+[connection signal="pressed" from="UI/Menu/Label/LevelThree/ButtonLevelThree" to="UI" method="_on_button_level_three_pressed"]
+[connection signal="pressed" from="UI/InGame/QuitButton/ButtonMenu" to="UI" method="_on_button_menu_pressed"]
