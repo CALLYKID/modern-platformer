@@ -764,3 +764,5 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_6bp64")
 [connection signal="pressed" from="UI/Menu/Label/LevelTwo/ButtonLevelTwo" to="UI" method="_on_button_level_two_pressed"]
 [connection signal="pressed" from="UI/Menu/Label/LevelThree/ButtonLevelThree" to="UI" method="_on_button_level_three_pressed"]
 [connection signal="pressed" from="UI/InGame/QuitButton/ButtonMenu" to="UI" method="_on_button_menu_pressed"]
+[connection signal="pressed" from="UI/GameOver/MenuButton/ButtonMenu" to="UI" method="_on_button_menu_pressed"]
+[connection signal="pressed" from="UI/GameWin/MenuButton/ButtonMenu" to="UI" method="_on_button_menu_pressed"]

@@ -76,4 +76,5 @@ func _on_button_level_three_pressed() -> void:
 	add_sibling(new_level)
 
 func _on_button_menu_pressed() -> void:
-	pass # Replace with function body.
+	Global.reset_values()
+	get_tree().reload_current_scene()
