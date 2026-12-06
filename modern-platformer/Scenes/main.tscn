@@ -392,6 +392,7 @@ script = ExtResource("1_ynf5e")
 [node name="Menu" type="CanvasLayer" parent="UI" unique_id=529808707]
 
 [node name="ScrollingBackground" type="Node2D" parent="UI/Menu" unique_id=1050360398]
+modulate = Color(0.31182042, 0.61429906, 0, 1)
 
 [node name="Parallax2DClouds" type="Parallax2D" parent="UI/Menu/ScrollingBackground" unique_id=1195271817]
 repeat_size = Vector2(255, 0)

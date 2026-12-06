@@ -1,8 +1,8 @@
 extends Node2D
 #remember to put correct level scenes
-@onready var level_one = preload("res://Scenes/main.tscn")
-@onready var level_two = preload("res://Scenes/main.tscn")
-@onready var level_three = preload("res://Scenes/main.tscn")
+@onready var level_one = preload("res://Scenes/level_one.tscn")
+@onready var level_two = preload("res://Scenes/level_two.tscn")
+@onready var level_three = preload("res://Scenes/level_three.tscn")
 
 func _ready():
 	$Menu.visible = true
@@ -12,16 +12,17 @@ func _ready():
 	
 
 func _process(delta):
-	if Global.Game_Win == true:
-		$GameWin.visible = false
+	if Global.Game_win == true:
+		$Menu.visible = false
 		$InGame.visible = false
 		$GameOver.visible = false
 		$GameWin.visible = true
-	if Global.Game_Over == true:
-		$GameWin.visible = false
+	if Global.Game_over == true:
+		$Menu.visible = false
 		$InGame.visible = false
 		$GameOver.visible = true
 		$GameWin.visible = false
+
 	
 	
 	$InGame/TextCounter/Label.text = str(Global.coins)

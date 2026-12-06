@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://co1cpf5bx1yrg"]
 
+[ext_resource type="PackedScene" uid="uid://bu4kihf4681j4" path="res://Components/player.tscn" id="1_hi7j2"]
 [ext_resource type="PackedScene" uid="uid://c0uw4pncvvolg" path="res://Components/scrolling_background.tscn" id="1_lvfns"]
 [ext_resource type="Texture2D" uid="uid://cwpcxv76c44ps" path="res://Art/Platformer assets/Spritesheets/spritesheet-tiles-default.png" id="2_sojq8"]
 
@@ -117,6 +118,8 @@ size = Vector2(9.545455, 22.954544)
 [node name="Map" type="Node2D" parent="." unique_id=642287900]
 
 [node name="ScrollingBackground" parent="Map" unique_id=1435220456 instance=ExtResource("1_lvfns")]
+modulate = Color(0.3534878, 0.5278398, 0.10247625, 1)
+position = Vector2(0, -100)
 
 [node name="Tiles" type="Node2D" parent="Map" unique_id=1836803587]
 
@@ -135,7 +138,7 @@ tile_set = SubResource("TileSet_hi7j2")
 [node name="StaticBody2D" type="StaticBody2D" parent="Map/Collisions" unique_id=599531523]
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Map/Collisions/StaticBody2D" unique_id=587068556]
-position = Vector2(1776, 599.5)
+position = Vector2(1776, 586.5)
 scale = Vector2(25, 25)
 shape = SubResource("RectangleShape2D_aqf4a")
 
@@ -147,10 +150,10 @@ shape = SubResource("RectangleShape2D_jmpqu")
 position = Vector2(3420, 157)
 shape = SubResource("RectangleShape2D_jmpqu")
 
-[node name="Area2DSpikes" type="Area2D" parent="Map/Collisions" unique_id=263795490 groups=["Spikes"]]
+[node name="Area2DSpikes" type="Area2D" parent="Map/Collisions" unique_id=263795490 groups=["spikes"]]
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Map/Collisions/Area2DSpikes" unique_id=353501341]
-position = Vector2(1768, 586.99994)
+position = Vector2(1768, 576)
 scale = Vector2(25, 25)
 shape = SubResource("RectangleShape2D_aqf4a")
 
@@ -172,3 +175,6 @@ one_way_collision = true
 position = Vector2(3194, 260)
 scale = Vector2(22, 22)
 shape = SubResource("RectangleShape2D_2sh20")
+
+[node name="Player" parent="." unique_id=2132841372 instance=ExtResource("1_hi7j2")]
+position = Vector2(74, 385)
